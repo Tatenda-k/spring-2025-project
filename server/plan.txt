@@ -1,0 +1,43 @@
+
+
+implement authentication
+and logout
+//test the routes with postman
+get login page wireframe
+implement the user store
+
+
+
+//put everything in try, catch blocks? 
+//check all the errors that are being thrown and validate them .
+add a refresh token middleware
+create token blacklist in redis 
+write down the use cases
+
+emails must be unique
+usernames too. 
+
+
+create uploadmiddleware 
+that checks for allowed types
+export the storage, fileFilter, and limits
+export the uploadmiddleware
+in uploadImages
+check the fileLength
+create a new key
+set params
+send the object
+return the link of the uploadImages
+add the middleware to the sign up routes
+
+
+switch this to after login
+for login, once we have the user, extract their profilePicture field too
+send their image as well in the response
+//might want to add image resizing before uploading
+
+
+
+
+
+//we still have to test uploading to the gallery, but let's go to the front end 

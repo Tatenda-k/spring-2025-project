@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Event Cancellation Notice</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body style="margin:0;padding:0;background-color:#f9fafb;font-family:sans-serif;">
+
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;">
+        <div
+            style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);overflow:hidden;">
+            <!-- Header -->
+            <div style="background-color:#dc2626;padding:24px;text-align:center;">
+                <i class="fa-regular fa-calendar-xmark" style="color:#ffffff;font-size:2rem;margin-bottom:16px;"></i>
+                <h1 style="font-size:1.5rem;color:#ffffff;font-weight:bold;margin:0;">Event Cancellation Notice</h1>
+            </div>
+
+            <!-- Event Details -->
+            <div style="padding:24px;">
+                <h2 style="font-size:1.25rem;font-weight:bold;color:#1f2937;margin-bottom:1rem;">
+                    Cancelled: <%= eventName %>
+                </h2>
+
+                <div style="display:flex;align-items:center;color:#4b5563;margin-bottom:8px;">
+                    <i class="fa-regular fa-clock" style="margin-right:8px;"></i>
+                    <span>
+                        <%= date %>, <%= time %>
+                    </span>
+                </div>
+
+                <div style="display:flex;align-items:center;color:#4b5563;margin-bottom:8px;">
+                    <i class="fa-regular fa-user" style="margin-right:8px;"></i>
+                    <span>Organized by: <%= artistName %></span>
+                </div>
+
+                <div style="display:flex;align-items:center;color:#4b5563;margin-bottom:24px;">
+                    <i class="fa-solid fa-location-dot" style="margin-right:8px;"></i>
+                    <span>
+                        <%= vicinity %>
+                    </span>
+                </div>
+
+                <!-- Message -->
+                <div style="color:#374151;line-height:1.6;">
+                    <p>Dear <%= userName %>,</p>
+                    <p>We regret to inform you that the event has been cancelled. We sincerely apologize for any
+                        inconvenience this may cause.</p>
+                    <p>A full refund will be automatically processed and should appear in your account within 5-7
+                        business days.</p>
+                    <p>If you have any questions or concerns, please don't hesitate to contact us.</p>
+                </div>
+
+                <!-- Footer -->
+                <div style="margin-top:32px;padding-top:24px;border-top:1px solid #e5e7eb;">
+                    <p style="color:#6b7280;font-size:14px;">Best regards,<br>The Events Team</p>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+CREATE TABLE x.Users(
+    ID INT NOT NULL PRIMARY KEY,
+    
+    Name NVARCHAR(100) NOT NULL,
+    
+    Email NVARCHAR(100) NOT NULL,
+    
+    ProfilePicture NVARCHAR(500),
+    
+    Username NVARCHAR(60) NOT NULL,
+    
+    Location NVARCHAR(100) NOT NULL,
+    
+    Password NVARCHAR(100) NOT NULL
+);
+
+CREATE TABLE x.Artists(ID INT NOT NULL PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    ProfilePicture NVARCHAR(500),
+    Username NVARCHAR(60) NOT NULL,
+    Location NVARCHAR(100) NOT NULL,
+    Password NVARCHAR(100) NOT NULL,
+    Biography NVARCHAR(700),
+    Rating DECIMAL
+);
+
+CREATE TABLE x.ArtistFollowers(ID INT NOT NULL PRIMARY KEY,
+    UserID INT NOT NULL,
+    ArtistID INT NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES x.Users(ID),
+    FOREIGN KEY (ArtistID) REFERENCES x.Artists(ID)
+);
+
+CREATE TABLE x.Event(ID INT NOT NULL PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(500) NOT NULL,
+    Date DATE NOT NULL,
+    Time TIME NOT NULL,
+    Location NVARCHAR(100) NOT NULL,
+    ArtistID INT NOT NULL,
+    Poster NVARCHAR(500) NOT NULL,
+    Price DECIMAL NOT NULL,
+    Capacity INT NOT NULL,
+    TicketsSold INT NOT NULL,
+    Rating DECIMAL NOT NULL,
+    Threshold INT NOT NULL,
+    FOREIGN KEY (ArtistID) REFERENCES x.Artists(ID)
+);
+
+CREATE TABLE x.EventAttendees(ID INT NOT NULL PRIMARY KEY,
+    UserID INT NOT NULL,
+    EventID INT NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES x.Users(ID),
+    FOREIGN KEY (EventID) REFERENCES x.Event(ID)
+);
+
+CREATE TABLE x.EventReviews(ID INT NOT NULL PRIMARY KEY,
+    UserID INT NOT NULL,
+    EventID INT NOT NULL,
+    Review NVARCHAR(500) NOT NULL,
+    Rating DECIMAL NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES X.Users(ID),
+    FOREIGN KEY (EventID) REFERENCES X.Event(ID)
+);
+
+CREATE TABLE x.Notifications(ID INT NOT NULL PRIMARY KEY,
+    UserID INT NOT NULL,
+    Message NVARCHAR(500) NOT NULL,
+    Link NVARCHAR(255) NOT NULL,
+    Date DATE NOT NULL,
+    Time TIME NOT NULL,
+    Seen BIT NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES x.Users(ID)
+);

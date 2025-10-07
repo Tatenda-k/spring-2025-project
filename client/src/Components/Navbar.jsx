@@ -1,0 +1,1 @@
+//home, notifications, edit info, home, my events

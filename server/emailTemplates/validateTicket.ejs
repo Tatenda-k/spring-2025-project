@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ticket Validation</title>
+    <!-- You can include Font Awesome via CDN if you want the icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            background-color: #111827;
+            /* neutral-50 equivalent */
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        #ticket-validation-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #ticket-card {
+            background-color: #1F2937;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        #ticket-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        #ticket-header i {
+            font-size: 2em;
+            color: #4B5563;
+            /* neutral-700 */
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        #ticket-header h1 {
+            font-size: 1.5em;
+            color: #FFFFFF;
+            /* neutral-900 */
+            margin: 0;
+        }
+
+        #validation-status {
+            margin-bottom: 24px;
+        }
+
+        #validation-status .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: #F3F4F6;
+            /* neutral-100 */
+            border-radius: 8px;
+        }
+
+        #validation-status .status i {
+            font-size: 1.5em;
+            color: #4B5563;
+            margin-right: 8px;
+        }
+
+        #validation-status .status span {
+            font-size: 1em;
+            color: #1F2937;
+        }
+
+        #ticket-details {
+            margin-bottom: 24px;
+        }
+
+        #ticket-details .detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #E5E7EB;
+            /* neutral-200 */
+        }
+
+        #ticket-details .detail span:first-child {
+            color: #FFFFFF;
+            /* neutral-600 */
+            font-weight: bold;
+        }
+
+        #ticket-details .detail span:last-child {
+            color: #FFFFFF;
+            /* neutral-900 */
+        }
+
+        #usage-control {
+            margin-bottom: 24px;
+        }
+
+        #usage-control label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #usage-control input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+        #submit-button {
+            width: 100%;
+            background-color: #1F2937;
+            /* neutral-900 */
+            color: #ffffff;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+                #mark{
+        color: #FFFFFF;
+        font-weight: bold;
+        font-size: 1.2em;
+        }
+
+        #submit-button:hover {
+            background-color: #111827;
+            /* neutral-800 */
+        }
+
+        #submit-button i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="ticket-validation-container">
+        <div id="ticket-card">
+            <div id="ticket-header">
+                <i class="fa-solid fa-ticket"></i>
+                <h1>Ticket Validation</h1>
+            </div>
+
+            <div id="validation-status">
+                <div class="status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Ticket is <%= valid %></span>
+                </div>
+            </div>
+
+            <% if (valid==='valid' ) { %>
+                <div id="ticket-details">
+                    <!-- <div class="detail">
+                        <span>Ticket ID</span>
+                        <span>
+                            <%= ticketId %>
+                        </span>
+                    </div> -->
+                    <div class="detail">
+                        <span>Event</span>
+                        <span>
+                            <%= event %>
+                        </span>
+                    </div>
+                    <div class="detail">
+                        <span>Date</span>
+                        <span>
+                            <%= date %>
+                        </span>
+                    </div>
+                </div>
+                <form action="http://localhost:5000/api/v1/tickets/use/<%= ticketId %>" method="GET">
+                    <div id="usage-control">
+                        <label>
+                            <input type="checkbox" name="markUsed">
+                            <span id="mark">Mark ticket as used</span>
+                        </label>
+                    </div>
+                    <button id="submit-button" type="submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit</span>
+                    </button>
+                </form>
+                <% } %>
+        </div>
+    </div>
+</body>
+
+</html>

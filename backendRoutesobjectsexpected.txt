@@ -1,0 +1,20 @@
+//sending a token
+//to be passed through the middleware, and set the user
+//the user will have a username, email
+//do a sql query based on the email
+//find the user
+//and then update the values
+//different route for images
+//case for profilePicture
+//update profilePicture route
+//update gallery route - limit to 6 images
+//send the images dictionary
+//that has keys and values, so connect each element to a dictionary
+//to update, send the image dictionary
+//just automatically assign space for an artist with 6 pictures, when creating an artist account
+//use a variable for the number of images
+//send 200 signal,
+//proilePicture must be named profilePic
+
+//make artists sign up with name
+
